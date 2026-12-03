@@ -60,5 +60,7 @@ social_links:
 
 # The big link buttons at the bottom. Add as many as you like.
 quick_links:
+  - label: My Dev Portfolio
+    url: https://sudovinh.com
   - label: My Ebay Store
     url: https://www.ebay.com/usr/vinhsellstuff
