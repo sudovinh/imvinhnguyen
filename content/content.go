@@ -7,7 +7,6 @@ import (
 	_ "embed"
 	"fmt"
 	"net/url"
-	"path"
 	"strings"
 
 	"gopkg.in/yaml.v3"
@@ -56,13 +55,18 @@ func (l Link) Display() string {
 	return strings.TrimSuffix(strings.TrimPrefix(s, "www."), "/")
 }
 
-// VideoID is the YouTube video id from embed_url (".../embed/<id>?...").
+// VideoID is the YouTube video id from embed_url (".../embed/<id>?..."),
+// or "" when embed_url is not of that form.
 func (y YouTube) VideoID() string {
 	u, err := url.Parse(y.EmbedURL)
 	if err != nil {
 		return ""
 	}
-	return path.Base(u.Path)
+	id, ok := strings.CutPrefix(u.Path, "/embed/")
+	if !ok || strings.Contains(id, "/") {
+		return ""
+	}
+	return id
 }
 
 // IsEmail reports whether the link is a mailto: address.

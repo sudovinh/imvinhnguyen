@@ -39,93 +39,91 @@ templ QuickLinks(c *content.Content) {
 		</head>
 		<body>
 			<a class="skip" href="#main">Skip to content</a>
-			<div class="proof">
-				<header class="nav">
-					<div class="container nav-row">
-						<a class="wordmark" href="/" aria-label={ c.Profile.Name + ", home" }>{ "@" + c.Profile.Handle }</a>
-						if e := c.Email(); e.URL != "" {
-							<a class="btn btn--quiet" href={ templ.URL(e.URL) }>Email me</a>
-						}
-					</div>
-				</header>
-				<main id="main">
-					<section class="hero">
-						<div class="container">
-							<div class="proof-name crop">
-								<h1 class="name">{ c.Profile.Name }</h1>
-								<div class="guides" aria-hidden="true">
-									<span class="guide" style="--y: 0.22em; --i: 0"><small>Ascender 800</small></span>
-									<span class="guide guide--below" style="--y: 0.32em; --i: 1"><small>Cap height 700</small></span>
-									<span class="guide guide--below" style="--y: 0.5em; --i: 2"><small>x-height 520</small></span>
-									<span class="guide" style="--y: 1.02em; --i: 3"><small>Baseline 0</small></span>
-									<span class="guide" style="--y: 1.267em; --i: 4"><small>Descender −247</small></span>
-								</div>
-							</div>
-							<div class="hero-foot">
-								if c.Profile.Tagline != "" {
-									<p class="lead">{ c.Profile.Tagline }</p>
-								}
-								<div class="actions">
-									if len(c.QuickLinks) > 0 {
-										<a class="btn btn--primary" href={ templ.URL(c.QuickLinks[0].URL) } target="_blank" rel="noopener noreferrer">{ c.QuickLinks[0].Label }</a>
-									}
-									if c.YouTube.ChannelURL != "" {
-										<a class="btn" href={ templ.URL(c.YouTube.ChannelURL) } target="_blank" rel="noopener noreferrer">YouTube channel</a>
-									}
-								</div>
+			<header class="nav proof">
+				<div class="container nav-row">
+					<a class="wordmark" href="/" aria-label={ c.Profile.Name + ", home" }>{ "@" + c.Profile.Handle }</a>
+					if e := c.Email(); e.URL != "" {
+						<a class="btn btn--quiet" href={ templ.URL(e.URL) }>Email me</a>
+					}
+				</div>
+			</header>
+			<main id="main">
+				<section class="hero proof">
+					<div class="container">
+						<div class="proof-name crop">
+							<h1 class="name">{ c.Profile.Name }</h1>
+							<div class="guides" aria-hidden="true">
+								<span class="guide" style="--y: 0.22em; --i: 0"><small>Ascender 800</small></span>
+								<span class="guide guide--below" style="--y: 0.32em; --i: 1"><small>Cap height 700</small></span>
+								<span class="guide guide--below" style="--y: 0.5em; --i: 2"><small>x-height 520</small></span>
+								<span class="guide" style="--y: 1.02em; --i: 3"><small>Baseline 0</small></span>
+								<span class="guide" style="--y: 1.267em; --i: 4"><small>Descender −247</small></span>
 							</div>
 						</div>
-					</section>
-				</main>
-			</div>
-			<section class="about" aria-labelledby="about-head">
-				<div class="container about-grid">
-					<figure class="portrait crop">
-						<img src={ c.Profile.Image } width="400" height="400" alt={ c.Profile.Name }/>
-						<figcaption>{ c.Profile.Location }</figcaption>
-					</figure>
-					<div class="about-text">
-						<h2 id="about-head" class="visually-hidden">About</h2>
-						if len(c.Identities) > 0 {
-							<ul class="identities">
-								for _, w := range c.Identities {
-									<li>{ w }</li>
-								}
-							</ul>
-						}
-						<p class="bio">{ c.Profile.Bio }</p>
-					</div>
-				</div>
-			</section>
-			<section class="links" aria-labelledby="links-head">
-				<div class="container links-grid">
-					<h2 id="links-head">Where to find me</h2>
-					<ul class="index">
-						for _, l := range c.QuickLinks {
-							@linkRow(l, true)
-						}
-						for _, l := range c.SocialLinks {
-							@linkRow(l, false)
-						}
-					</ul>
-				</div>
-			</section>
-			if id := c.YouTube.VideoID(); id != "" {
-				<section class="video" aria-labelledby="video-head">
-					<div class="container video-grid">
-						<div class="video-text">
-							<h2 id="video-head">On the channel</h2>
-							if c.YouTube.ChannelURL != "" {
-								<p><a class="text-link" href={ templ.URL(c.YouTube.ChannelURL) } target="_blank" rel="noopener noreferrer">Subscribe on YouTube</a></p>
+						<div class="hero-foot">
+							if c.Profile.Tagline != "" {
+								<p class="lead">{ c.Profile.Tagline }</p>
 							}
+							<div class="actions">
+								if len(c.QuickLinks) > 0 {
+									<a class="btn btn--primary" href={ templ.URL(c.QuickLinks[0].URL) } target="_blank" rel="noopener noreferrer">{ c.QuickLinks[0].Label }</a>
+								}
+								if c.YouTube.ChannelURL != "" {
+									<a class="btn" href={ templ.URL(c.YouTube.ChannelURL) } target="_blank" rel="noopener noreferrer">YouTube channel</a>
+								}
+							</div>
 						</div>
-						<a class="player crop" href={ templ.URL("https://www.youtube.com/watch?v=" + id) } data-video={ id } target="_blank" rel="noopener noreferrer">
-							<img src={ "https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg" } width="1280" height="720" alt="" loading="lazy"/>
-							<span class="play">Play video</span>
-						</a>
 					</div>
 				</section>
-			}
+				<section class="about" aria-labelledby="about-head">
+					<div class="container about-grid">
+						<figure class="portrait crop">
+							<img src={ c.Profile.Image } width="400" height="400" alt={ c.Profile.Name }/>
+							<figcaption>{ c.Profile.Location }</figcaption>
+						</figure>
+						<div class="about-text">
+							<h2 id="about-head" class="visually-hidden">About</h2>
+							if len(c.Identities) > 0 {
+								<ul class="identities">
+									for _, w := range c.Identities {
+										<li>{ w }</li>
+									}
+								</ul>
+							}
+							<p class="bio">{ c.Profile.Bio }</p>
+						</div>
+					</div>
+				</section>
+				<section class="links" aria-labelledby="links-head">
+					<div class="container links-grid">
+						<h2 id="links-head">Where to find me</h2>
+						<ul class="index">
+							for _, l := range c.QuickLinks {
+								@linkRow(l, true)
+							}
+							for _, l := range c.SocialLinks {
+								@linkRow(l, false)
+							}
+						</ul>
+					</div>
+				</section>
+				if id := c.YouTube.VideoID(); id != "" {
+					<section class="video" aria-labelledby="video-head">
+						<div class="container video-grid">
+							<div class="video-text">
+								<h2 id="video-head">On the channel</h2>
+								if c.YouTube.ChannelURL != "" {
+									<p><a class="text-link" href={ templ.URL(c.YouTube.ChannelURL) } target="_blank" rel="noopener noreferrer">Subscribe on YouTube</a></p>
+								}
+							</div>
+							<a class="player crop" href={ templ.URL("https://www.youtube.com/watch?v=" + id) } data-video={ id } target="_blank" rel="noopener noreferrer">
+								<img src={ "https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg" } width="1280" height="720" alt="" loading="lazy"/>
+								<span class="play">Play video</span>
+							</a>
+						</div>
+					</section>
+				}
+			</main>
 			<footer class="footer">
 				<div class="container">
 					<p class="mast">{ "@" + c.Profile.Handle }</p>
