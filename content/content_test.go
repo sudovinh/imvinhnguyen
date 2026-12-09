@@ -40,11 +40,27 @@ func TestLoad(t *testing.T) {
 	}
 
 	if len(c.Identities) == 0 {
-		t.Error("no identities defined for the animated line")
+		t.Error("no identities defined")
 	}
 	for i, id := range c.Identities {
 		if id == "" {
 			t.Errorf("identities[%d] is empty", i)
 		}
+	}
+}
+
+func TestHelpers(t *testing.T) {
+	for in, want := range map[string]string{
+		"https://www.instagram.com/imvinhnguyen/": "instagram.com/imvinhnguyen",
+		"mailto:a@b.com":       "a@b.com",
+		"https://sudovinh.com": "sudovinh.com",
+	} {
+		if got := (Link{URL: in}).Display(); got != want {
+			t.Errorf("Display(%q) = %q, want %q", in, got, want)
+		}
+	}
+	y := YouTube{EmbedURL: "https://www.youtube.com/embed/vZEKF-0tA74?autoplay=1&mute=1"}
+	if got := y.VideoID(); got != "vZEKF-0tA74" {
+		t.Errorf("VideoID = %q", got)
 	}
 }

@@ -1,0 +1,27 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "Proof Sheet",
+  "theme": "studio",
+  "axes": "light/roman-serif/warm",
+  "hero": "Banner",
+  "nav": "edge-aligned",
+  "footer": "mast",
+  "imagery": "user portrait, video still",
+  "photos": 0,
+  "entry": "guides draw in",
+  "sections": [
+   "Hero",
+   "Split (about)",
+   "Index (links)",
+   "Split (video)",
+   "Footer"
+  ],
+  "signature": "name as a type proof on Hedvig metrics",
+  "waived": [],
+  "prompt": "personal link hub for an LA software engineer and dad",
+  "date": "2026-12-09"
+ }
+]
