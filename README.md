@@ -2,7 +2,7 @@
 
 Source for [imvinhnguyen.com](https://imvinhnguyen.com) — Vinh Nguyen's personal
 links / landing page. A single-page Go app (Echo + templ + Tailwind) with a
-futuristic deep-navy theme, deployed to DigitalOcean App Platform.
+light paper theme, deployed to DigitalOcean App Platform.
 
 ## Status
 
@@ -11,11 +11,11 @@ futuristic deep-navy theme, deployed to DigitalOcean App Platform.
 
 ## Editing site content
 
-All page content — bio, the animated identity line, social icons, the featured
-video, and the link buttons — lives in **[`content/content.yaml`](content/content.yaml)**.
+All page content — tagline, bio, the identities list, social links, the featured
+video, and the main links — lives in **[`content/content.yaml`](content/content.yaml)**.
 No Go code required.
 
-To add a link button, add an entry under `quick_links`:
+To add a link, add an entry under `quick_links`:
 
 ```yaml
 quick_links:
