@@ -37,7 +37,7 @@ youtube:
   embed_url: https://www.youtube.com/embed/vZEKF-0tA74?autoplay=1&mute=1
   channel_url: https://www.youtube.com/@imvinhnguyen
 
-# Social links, listed with the buttons below. icon = a Font Awesome 6 class.
+# Social links, listed after the main links. icon = a Font Awesome 6 class.
 # Browse icons at https://fontawesome.com/icons
 social_links:
   - label: Email
