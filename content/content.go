@@ -6,6 +6,8 @@ package content
 import (
 	_ "embed"
 	"fmt"
+	"net/url"
+	"strings"
 
 	"gopkg.in/yaml.v3"
 )
@@ -26,6 +28,7 @@ type Profile struct {
 	Handle   string `yaml:"handle"`
 	Location string `yaml:"location"`
 	Image    string `yaml:"image"`
+	Tagline  string `yaml:"tagline"`
 	Bio      string `yaml:"bio"`
 }
 
@@ -43,6 +46,40 @@ type Content struct {
 	YouTube     YouTube  `yaml:"youtube"`
 	SocialLinks []Link   `yaml:"social_links"`
 	QuickLinks  []Link   `yaml:"quick_links"`
+}
+
+// Display is the link's address as a visitor reads it: no scheme, no www.
+func (l Link) Display() string {
+	s := strings.TrimPrefix(l.URL, "mailto:")
+	s = strings.TrimPrefix(strings.TrimPrefix(s, "https://"), "http://")
+	return strings.TrimSuffix(strings.TrimPrefix(s, "www."), "/")
+}
+
+// VideoID is the YouTube video id from embed_url (".../embed/<id>?..."),
+// or "" when embed_url is not of that form.
+func (y YouTube) VideoID() string {
+	u, err := url.Parse(y.EmbedURL)
+	if err != nil {
+		return ""
+	}
+	id, ok := strings.CutPrefix(u.Path, "/embed/")
+	if !ok || strings.Contains(id, "/") {
+		return ""
+	}
+	return id
+}
+
+// IsEmail reports whether the link is a mailto: address.
+func (l Link) IsEmail() bool { return strings.HasPrefix(l.URL, "mailto:") }
+
+// Email is the first mailto: social link, or the zero Link.
+func (c *Content) Email() Link {
+	for _, l := range c.SocialLinks {
+		if l.IsEmail() {
+			return l
+		}
+	}
+	return Link{}
 }
 
 // Load parses the embedded content.yaml.
